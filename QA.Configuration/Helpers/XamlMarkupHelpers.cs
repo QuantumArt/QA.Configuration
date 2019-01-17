@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Xaml;
+using Portable.Xaml;
 
 namespace QA.Configuration.Helpers
 {

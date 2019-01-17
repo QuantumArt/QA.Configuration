@@ -1,5 +1,5 @@
 ﻿using System.IO;
-using System.Xaml;
+using Portable.Xaml;
 
 namespace QA.Configuration
 {

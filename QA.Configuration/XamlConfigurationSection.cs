@@ -1,8 +1,8 @@
 ﻿// Owners: Karlov Nikolay
 
 using System.Configuration;
-using System.Xaml;
 using System.Xml;
+using Portable.Xaml;
 
 namespace QA.Configuration
 {

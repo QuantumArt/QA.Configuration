@@ -1,6 +1,4 @@
-﻿using System;
-using System.Windows.Markup;
-namespace QA.Configuration
+﻿namespace QA.Configuration
 {
     public interface IResourceDictionary<TKey, TValue>
     {
