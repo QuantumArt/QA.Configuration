@@ -4,7 +4,7 @@ using Portable.Xaml;
 
 namespace QA.Configuration.Helpers
 {
-  
+
     /// <summary>
     /// Поиск элементов графа объектов Xaml (используется в расширениях разметки)
     /// </summary>
@@ -42,23 +42,20 @@ namespace QA.Configuration.Helpers
             {
                 XamlMember ambientMember = xamlType.GetMember(propertyName);
                 members = new XamlMember[]
-			    {				
+			    {
                     ambientMember,
 			    };
 
             }
             XamlType[] types = new XamlType[]
 			{
-				schemaContext.GetXamlType(typeof(T))			
+				schemaContext.GetXamlType(typeof(T))
             };
 
             IEnumerable<AmbientPropertyValue> allAmbientValues = ambientProvider.GetAllAmbientValues(null, false, types, members);
 
-            List<AmbientPropertyValue> list = allAmbientValues as List<AmbientPropertyValue>;
-
-            for (int i = 0; i < list.Count; i++)
+            foreach (var ambientPropertyValue in allAmbientValues)
             {
-                AmbientPropertyValue ambientPropertyValue = list[i];
                 if (ambientPropertyValue.Value is T)
                 {
                     T resourceDictionary = (T)ambientPropertyValue.Value;
