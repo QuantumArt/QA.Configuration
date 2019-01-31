@@ -3,6 +3,7 @@ using System.Linq;
 
 namespace QA.Configuration
 {
+#if !NET_STANDARD
     /// <summary>
     /// Конфигурационный сервис.
     /// </summary>
@@ -32,11 +33,11 @@ namespace QA.Configuration
         /// <summary>
         /// Получить именованный объект конфигурации про типу
         /// </summary>
-        /// <typeparam name="T">Тип</typeparam> T 
+        /// <typeparam name="T">Тип</typeparam> T
         public T GetConfiguration<T>(string key)
         {
             object item;
-            
+
             if (_section.Items.TryGetValue(key, out item))
             {
                 return (T)item;
@@ -48,7 +49,7 @@ namespace QA.Configuration
         /// <summary>
         /// Получить список объектов конфигурации про типу
         /// </summary>
-        /// <typeparam name="T">Тип</typeparam> T 
+        /// <typeparam name="T">Тип</typeparam> T
         public List<T> GetConfigurations<T>()
         {
             return _section.Items.Values
@@ -57,4 +58,5 @@ namespace QA.Configuration
                 .ToList();
         }
     }
+#endif
 }

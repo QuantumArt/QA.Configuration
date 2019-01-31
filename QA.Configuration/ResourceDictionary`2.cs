@@ -3,7 +3,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+#if NET_STANDARD
 using Portable.Xaml.Markup;
+#else
+using System.Xaml;
+using System.Windows.Markup;
+#endif
 
 namespace QA.Configuration
 {

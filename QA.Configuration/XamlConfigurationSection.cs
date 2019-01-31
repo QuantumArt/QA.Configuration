@@ -2,10 +2,17 @@
 
 using System.Configuration;
 using System.Xml;
-using Portable.Xaml;
+using System;
+#if NET_STANDARD
+using Portable.Xaml.Markup;
+#else
+using System.Xaml;
+using System.Windows.Markup;
+#endif
 
 namespace QA.Configuration
 {
+#if !NET_STANDARD
     /// <summary>
     /// Обработчик Xaml-секции конфигурационного файла
     /// </summary>
@@ -16,4 +23,5 @@ namespace QA.Configuration
             return XamlServices.Parse(section.OuterXml);
         }
     }
+#endif
 }

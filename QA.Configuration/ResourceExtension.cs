@@ -3,8 +3,13 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+#if NET_STANDARD
 using Portable.Xaml;
 using Portable.Xaml.Markup;
+#else
+using System.Xaml;
+using System.Windows.Markup;
+#endif
 
 namespace QA.Configuration
 {

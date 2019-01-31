@@ -2,7 +2,11 @@
 
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+#if NET_STANDARD
 using Portable.Xaml;
+#else
+using System.Xaml;
+#endif
 
 namespace QA.Configuration
 {

@@ -1,6 +1,12 @@
 ﻿// Owners: Karlov Nikolay
 
+using System;
+#if NET_STANDARD
 using Portable.Xaml.Markup;
+#else
+using System.Xaml;
+using System.Windows.Markup;
+#endif
 
 namespace QA.Configuration
 {
@@ -21,7 +27,7 @@ namespace QA.Configuration
         /// <summary>
         /// Ресурсный словарь.
         /// </summary>
-        [Ambient]        
+        [Ambient]
         public ResourceDictionary Resources
         {
             get

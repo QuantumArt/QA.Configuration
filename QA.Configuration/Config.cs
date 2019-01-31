@@ -1,6 +1,12 @@
 ﻿// Owners: Karlov Nikolay
 
+using System;
+#if NET_STANDARD
 using Portable.Xaml;
+#else
+using System.Xaml;
+using System.Windows.Markup;
+#endif
 
 namespace QA.Configuration
 {
