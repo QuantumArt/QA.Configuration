@@ -3,7 +3,6 @@ using System.Linq;
 
 namespace QA.Configuration
 {
-#if !NET_STANDARD
     /// <summary>
     /// Конфигурационный сервис.
     /// </summary>
@@ -58,5 +57,4 @@ namespace QA.Configuration
                 .ToList();
         }
     }
-#endif
 }

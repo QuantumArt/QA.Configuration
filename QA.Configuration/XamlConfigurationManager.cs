@@ -4,7 +4,6 @@ using System.Configuration;
 
 namespace QA.Configuration
 {
-#if !NET_STANDARD
     /// <summary>
     /// Методы работы с xaml-конфигурацией
     /// </summary>
@@ -21,5 +20,4 @@ namespace QA.Configuration
             return (T)ConfigurationManager.GetSection(typeName);
         }
     }
-#endif
 }
