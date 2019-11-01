@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>1.1.0-portable7</Version>
+    <Version>1.1.0-portable8</Version>
     <Authors>Nickolay Karlov</Authors>
     <Company>Quantum Art</Company>
     <Product>QA.Core</Product>
@@ -18,13 +18,13 @@
     <TargetFrameworks>net471;netstandard2.0</TargetFrameworks>
    </PropertyGroup>
   <ItemGroup>
-    <Reference Include="netstandard" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net471'">
     <Reference Include="System.Configuration" />
     <Reference Include="System.Xaml" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <Reference Include="netstandard" />
     <PackageReference Include="Portable.Xaml" Version="0.30.0-beta37" />  
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="4.5.0" />
   </ItemGroup>
