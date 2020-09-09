@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System;
+using System.Xml;
 using System.Xml.Linq;
 #if NET_STANDARD
 using Portable.Xaml;
@@ -30,7 +31,7 @@ namespace QA.Configuration
 			return XamlServices.Parse(document.ToString());
 		}
 
-		public static object CreateFrom(Stream stream)
+		public static object LoadFrom(Stream stream)
 		{
 			using (var reader = new StreamReader(stream))
 			{
@@ -38,7 +39,38 @@ namespace QA.Configuration
 			}
 		}
 
-		public static string CreateFromObject(object obj)
+        public static object LoadFrom(string path)
+        {
+            return XamlServices.Load(path);
+        }
+
+        public static void SaveTo(string path, object obj)
+        {
+            if (string.IsNullOrEmpty(path))
+            {
+                throw new ArgumentNullException(nameof(path));
+            }
+
+            var settings = new XmlWriterSettings() {Indent = true, OmitXmlDeclaration = true};
+            using (var writer = XmlWriter.Create(path, settings))
+            {
+                SaveTo(writer, obj);
+                writer.Flush();
+            }
+        }
+
+        public static void SaveTo(XmlWriter writer, object obj)
+        {
+            XamlServices.Save(writer, obj);
+        }
+
+        public static void SaveTo(Stream stream, object obj)
+        {
+            XamlServices.Save(stream, obj);
+        }
+
+
+		public static string Save(object obj)
 		{
 			return XamlServices.Save(obj);
 		}
