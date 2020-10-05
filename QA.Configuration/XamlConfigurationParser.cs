@@ -14,7 +14,9 @@ namespace QA.Configuration
 	public static class XamlConfigurationParser
 	{
 		public static object CreateFrom(string text)
-		{
+        {
+            text = text.Replace("XmlMappingBehavior.CachePeriod>", "Content.CachePeriod>");
+            text = text.Replace("XmlMappingBehavior.CachePeriod", "CachePeriod");
             var document = XDocument.Parse(text);
             if (document.Root != null)
             {
