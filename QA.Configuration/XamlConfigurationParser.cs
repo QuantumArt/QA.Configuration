@@ -74,7 +74,24 @@ namespace QA.Configuration
 
 		public static string Save(object obj)
 		{
-			return XamlServices.Save(obj);
-		}
+			var result = XamlServices.Save(obj);
+            var document = XDocument.Parse(result);
+            if (document.Root != null)
+            {
+                var defs = document.Root.Descendants(
+                    (XName) "{http://artq.com/validation}PropertyDefinition");
+                foreach (var defItem in defs)
+                {
+                    var elem = defItem.Element((XName) "{http://schemas.microsoft.com/winfx/2006/xaml}String");
+                    if (elem != null)
+                    {
+                        defItem.Add((object) new XAttribute((XName) "{http://schemas.microsoft.com/winfx/2006/xaml}Key", (object) elem.Value));
+                        elem.Remove();
+                    }
+                }
+            }
+
+            return document.ToString();
+        }
 	}
 }
