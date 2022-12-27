@@ -2,11 +2,7 @@
 
 using System.Configuration;
 using System.Xml;
-#if NET_STANDARD
 using Portable.Xaml;
-#else
-using System.Xaml;
-#endif
 
 namespace QA.Configuration
 {
