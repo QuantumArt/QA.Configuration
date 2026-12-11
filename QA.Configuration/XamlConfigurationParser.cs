@@ -8,6 +8,17 @@ namespace QA.Configuration
 {
 	public static class XamlConfigurationParser
 	{
+		/// <summary>
+		/// Default Portable.Xaml InvokerOptions is DeferCompile, which caches Add delegates
+		/// under the XAML dictionary key. With UsableDuringInitialization that key can be null
+		/// and ConcurrentDictionary throws. Keep reflection-based invoke for our validators.
+		/// </summary>
+		static readonly XamlSchemaContext SchemaContext = new XamlSchemaContext(
+			new XamlSchemaContextSettings
+			{
+				InvokerOptions = XamlInvokerOptions.None
+			});
+
 		public static object CreateFrom(string text)
         {
             text = text.Replace("XmlMappingBehavior.CachePeriod>", "Content.CachePeriod>");
@@ -25,7 +36,7 @@ namespace QA.Configuration
                 }
             }
 
-			return XamlServices.Parse(document.ToString());
+			return Parse(document.ToString());
 		}
 
 		public static object LoadFrom(Stream stream)
@@ -38,7 +49,10 @@ namespace QA.Configuration
 
         public static object LoadFrom(string path)
         {
-            return XamlServices.Load(path);
+            using (var reader = XmlReader.Create(path))
+            {
+                return Load(reader);
+            }
         }
 
         public static void SaveTo(string path, object obj)
@@ -88,5 +102,21 @@ namespace QA.Configuration
 
             return document.ToString();
         }
+
+		public static object Parse(string xaml)
+		{
+			using (var xmlReader = XmlReader.Create(new StringReader(xaml)))
+			{
+				return Load(xmlReader);
+			}
+		}
+
+		public static object Load(XmlReader xmlReader)
+		{
+			var reader = new XamlXmlReader(xmlReader, SchemaContext);
+			var writer = new XamlObjectWriter(SchemaContext);
+			XamlServices.Transform(reader, writer);
+			return writer.Result;
+		}
 	}
 }
