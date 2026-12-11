@@ -2,7 +2,6 @@
 
 using System.Configuration;
 using System.Xml;
-using Portable.Xaml;
 
 namespace QA.Configuration
 {
@@ -13,7 +12,7 @@ namespace QA.Configuration
     {
         public object Create(object parent, object configContext, XmlNode section)
         {
-            return XamlServices.Parse(section.OuterXml);
+            return XamlConfigurationParser.Parse(section.OuterXml);
         }
     }
 }
